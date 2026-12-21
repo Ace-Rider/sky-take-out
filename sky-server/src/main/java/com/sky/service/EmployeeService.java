@@ -38,4 +38,18 @@ public interface EmployeeService {
      * @param status
      */
     void updateStatus(Long id, Integer status);
+
+
+    /**
+     * 根据ID获取员工信息
+     * @param id
+     */
+    Employee getEmployeeById(Long id);
+
+
+    /**
+     * 修改员工信息
+     * @param employeeDTO
+     */
+    void updateEmployeeStatus(EmployeeDTO employeeDTO);
 }
