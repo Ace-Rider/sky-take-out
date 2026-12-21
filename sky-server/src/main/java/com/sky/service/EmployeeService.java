@@ -31,4 +31,11 @@ public interface EmployeeService {
      * @return
      */
     PageResult getEmployeeList(EmployeePageQueryDTO employeePageQueryDTO);
+
+    /**
+     * 启用、禁用员工账号
+     * @param id
+     * @param status
+     */
+    void updateStatus(Long id, Integer status);
 }

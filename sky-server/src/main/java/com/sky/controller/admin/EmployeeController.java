@@ -1,5 +1,6 @@
 package com.sky.controller.admin;
 
+import com.alibaba.druid.sql.ast.expr.SQLIntegerExpr;
 import com.sky.constant.JwtClaimsConstant;
 import com.sky.context.BaseContext;
 import com.sky.dto.EmployeeDTO;
@@ -14,6 +15,7 @@ import com.sky.utils.JwtUtil;
 import com.sky.vo.EmployeeLoginVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -103,5 +105,18 @@ public class EmployeeController {
     public Result<PageResult> getEmployeeList(EmployeePageQueryDTO employeePageQueryDTO) {
         PageResult employeeList =  employeeService.getEmployeeList(employeePageQueryDTO);
         return Result.success(employeeList);
+    }
+
+
+    /**
+     * 启用、禁用员工账号
+     * @param status
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("启用、禁用员工账号")
+    public Result<String> updateStatus(@PathVariable("status") Integer status, @RequestParam Long id) {
+        employeeService.updateStatus(id, status);
+        return  Result.success();
     }
 }
