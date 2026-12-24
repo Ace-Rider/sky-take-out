@@ -1,7 +1,9 @@
 package com.sky.controller.admin;
 
 import com.sky.dto.DishDTO;
+import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
 import com.sky.service.impl.DishServiceImpl;
@@ -9,10 +11,9 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 菜品相关接口
@@ -35,6 +36,31 @@ public class DishController {
     @ApiOperation("新增菜品")
     public Result<String> save(@RequestBody DishDTO dish) {
         dishService.saveWithFlavor(dish);
+        return Result.success();
+    }
+
+    /**
+     * 分页查询
+     * @param dishPageQueryDTO
+     * @return
+     */
+    @GetMapping("/page")
+    @ApiOperation("分页查询")
+    public Result<PageResult> getDishList(DishPageQueryDTO  dishPageQueryDTO) {
+        PageResult pageResult = dishService.getDishList(dishPageQueryDTO);
+        return Result.success(pageResult);
+    }
+
+
+    /**
+     * 删除菜品
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation("删除菜品")
+    public Result<String> deleteDish(@RequestParam List<Long> ids){
+        dishService.deleteDish(ids);
         return Result.success();
     }
 }

@@ -12,5 +12,16 @@ import java.util.List;
 @Mapper
 public interface DishFlavorMapper {
 
+    /**
+     * 保存菜品的口味
+     * @param flavors
+     */
     void save(@Param("flavors") List<DishFlavor> flavors);
+
+
+    /**
+     * 根据菜品的ID来删除对应的口味
+     * @param ids
+     */
+    void deletDishFlavorByDishId(@Param("ids") List<Long> ids);
 }
