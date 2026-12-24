@@ -3,10 +3,8 @@ package com.sky.aspect;
 import com.sky.annotation.AutoFill;
 import com.sky.context.BaseContext;
 import com.sky.enumeration.OperationType;
-import jdk.jshell.MethodSnippet;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
@@ -52,7 +50,7 @@ public class AutonFillAspect {
         Object entity = args[0];
 
         LocalDateTime time = LocalDateTime.now();
-        long id = BaseContext.getCurrentId();
+        Long id = BaseContext.getCurrentId();
 
         if (operationType == OperationType.UPDATE) {
             Method setUpdateTime = entity.getClass().getDeclaredMethod("setUpdateTime", LocalDateTime.class);
