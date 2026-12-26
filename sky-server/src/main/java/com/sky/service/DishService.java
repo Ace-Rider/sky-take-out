@@ -2,7 +2,9 @@ package com.sky.service;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.result.PageResult;
+import com.sky.vo.DishVO;
 
 import java.util.List;
 
@@ -27,4 +29,19 @@ public interface DishService {
      * @param ids
      */
     void deleteDish(List<Long> ids);
+
+
+    /**
+     * 获取菜品信息
+     * @param id
+     * @return
+     */
+    DishVO getDishById(Long id);
+
+
+    /**
+     * 修改菜品
+     * @param dish
+     */
+    void updateDish(DishDTO dish);
 }

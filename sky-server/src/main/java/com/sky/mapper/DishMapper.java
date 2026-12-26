@@ -53,4 +53,12 @@ public interface DishMapper {
      * @param ids
      */
     void deleteDishById(@Param("ids") List<Long> ids);
+
+
+    /**
+     * 修改菜品
+     * @param dish
+     */
+    @AutoFill(OperationType.UPDATE)
+    void updateDish(Dish dish);
 }

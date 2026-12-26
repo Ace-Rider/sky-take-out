@@ -21,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -99,5 +100,44 @@ public class DishServiceImpl implements DishService {
         dishMapper.deleteDishById(ids);
         // 删除口味数据
         dishFlavorMapper.deletDishFlavorByDishId(ids);
+    }
+
+    /**
+     * 获取菜品信息
+     * @param id
+     * @return
+     */
+    @Override
+    public DishVO getDishById(Long id) {
+        Dish dish = dishMapper.getDishById(id);
+        DishVO dishVO = new DishVO();
+        BeanUtils.copyProperties(dish, dishVO);
+        List<DishFlavor> dishFlavor = dishFlavorMapper.getFlavorByDishId(id);
+        dishVO.setFlavors(dishFlavor);
+        return dishVO;
+    }
+
+
+    /**
+     * 修改菜品
+     * @param dish
+     */
+    @Override
+    @Transactional
+    public void updateDish(DishDTO dish) {
+        Dish d  = new  Dish();
+        BeanUtils.copyProperties(dish, d);
+        dishMapper.updateDish(d);
+        List<DishFlavor> dishFlavor = dish.getFlavors();
+        if (dishFlavor == null || dishFlavor.size() == 0) {
+            return;
+        }
+        for (DishFlavor flavor : dishFlavor) {
+            flavor.setDishId(dish.getId());
+        }
+        List<Long> ids = new ArrayList<>();
+        ids.add(dish.getId());
+        dishFlavorMapper.deletDishFlavorByDishId(ids);
+        dishFlavorMapper.save(dishFlavor);
     }
 }

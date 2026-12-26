@@ -7,9 +7,11 @@ import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
 import com.sky.service.impl.DishServiceImpl;
+import com.sky.vo.DishVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.type.Alias;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -61,6 +63,32 @@ public class DishController {
     @ApiOperation("删除菜品")
     public Result<String> deleteDish(@RequestParam List<Long> ids){
         dishService.deleteDish(ids);
+        return Result.success();
+    }
+
+
+    /**
+     * 获取菜品信息
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    @ApiOperation("菜品信息回显")
+    public Result<DishVO> getDish(@PathVariable Long id){
+        DishVO dish = dishService.getDishById(id);
+        return Result.success(dish);
+    }
+
+
+    /**
+     * 修改菜品
+     * @param dish
+     * @return
+     */
+    @PutMapping
+    @ApiOperation("修改菜品")
+    public Result<String> updateDish(@RequestBody DishDTO dish){
+        dishService.updateDish(dish);
         return Result.success();
     }
 }
